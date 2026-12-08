@@ -7,6 +7,7 @@ import {
   IsUUID,
   IsEnum,
   IsArray,
+  MaxLength,
 } from 'class-validator';
 import { ApiProperty, ApiPropertyOptional, PartialType } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
@@ -95,6 +96,16 @@ export class CreateBookingDto {
   @IsString()
   @IsOptional()
   vehicleCategory?: string;
+
+  @ApiPropertyOptional({
+    example: 'Tempo Traveller',
+    description: 'Special vehicle requested by the customer (large group or a specific car)',
+  })
+  @IsString()
+  @IsOptional()
+  @MaxLength(200)
+  @Transform(({ value }) => (typeof value === 'string' ? value.trim() || undefined : value))
+  requestedVehicle?: string;
 
   @ApiPropertyOptional({ example: '6E-5432' })
   @IsString()

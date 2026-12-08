@@ -107,6 +107,7 @@ model Booking {
   passengers      Int?
   passengerNames  String[]       @default([])
   vehicleCategory String?        // e.g. Sedan, SUV, Innova, Traveller
+  requestedVehicle String?       // customer's special vehicle request (large group / specific car), reviewed by admin
   flightNumber    String?
   tourPackageId   String?
   tourPackage     TourPackage?   @relation(fields: [tourPackageId], references: [id])

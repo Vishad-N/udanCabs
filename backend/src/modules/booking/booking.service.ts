@@ -114,6 +114,8 @@ export class BookingService {
       scheduledPickupAt,
       passengers: createBookingDto.passengers,
       vehicleCategory: createBookingDto.vehicleCategory,
+      requestedVehicle: createBookingDto.requestedVehicle,
+      passengerNames: createBookingDto.passengerNames ?? [],
       flightNumber: createBookingDto.flightNumber,
       rentalDuration: createBookingDto.rentalDuration,
       licenseNumber: createBookingDto.licenseNumber,
@@ -151,7 +153,9 @@ export class BookingService {
     await this.timelineService.addEvent(
       saved.id,
       'Booking Created',
-      createBookingDto.notes || 'Customer submitted booking request'
+      createBookingDto.requestedVehicle
+        ? `Customer requested vehicle: ${createBookingDto.requestedVehicle}${createBookingDto.notes ? ` | ${createBookingDto.notes}` : ''}`
+        : createBookingDto.notes || 'Customer submitted booking request'
     );
 
     const fullBooking = await this.prisma.booking.findUnique({

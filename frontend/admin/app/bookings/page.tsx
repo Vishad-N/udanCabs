@@ -191,6 +191,11 @@ export default function BookingsPage() {
                         {booking.bookingType || 'CAB'}
                       </span>
                       <div className="text-zinc-300 font-medium">{booking.vehicleCategory || 'Sedan'}</div>
+                      {booking.requestedVehicle && (
+                        <div className="mt-1 text-[10px] font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/30 px-1.5 py-0.5 rounded w-fit max-w-[180px] break-words" title={booking.requestedVehicle}>
+                          Requested: {booking.requestedVehicle}
+                        </div>
+                      )}
                       {booking.passengers && (
                         <div className="text-[10px] text-zinc-500">{booking.passengers} Passengers</div>
                       )}

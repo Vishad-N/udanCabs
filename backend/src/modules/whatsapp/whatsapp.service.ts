@@ -6,7 +6,7 @@ export class WhatsAppService {
   private readonly logger = new Logger(WhatsAppService.name);
   private readonly token = process.env.WHATSAPP_TOKEN;
   private readonly phoneId = process.env.WHATSAPP_PHONE_ID;
-  private readonly businessPhone = process.env.WHATSAPP_BUSINESS_PHONE || '919876543210';
+  private readonly businessPhone = process.env.WHATSAPP_BUSINESS_PHONE;
 
   private readonly newBookingTemplate = process.env.WHATSAPP_TEMPLATE_NEW_BOOKING || 'new_booking_received';
   private readonly driverAssignedTemplate = process.env.WHATSAPP_TEMPLATE_DRIVER_ASSIGNED || 'driver_assigned';
@@ -106,12 +106,16 @@ export class WhatsAppService {
           { type: 'text', text: booking.pickupLocation || 'N/A' },
           { type: 'text', text: booking.dropoffLocation || 'N/A' },
           { type: 'text', text: `${booking.pickupDate || 'N/A'} at ${booking.pickupTime || 'N/A'}` },
-          { type: 'text', text: booking.vehicleCategory || 'N/A' },
+          { type: 'text', text: booking.requestedVehicle ? `${booking.vehicleCategory || 'N/A'} (REQUESTED: ${booking.requestedVehicle})` : booking.vehicleCategory || 'N/A' },
           { type: 'text', text: String(booking.passengers || 'N/A') },
           { type: 'text', text: `₹${booking.estimatedFare || booking.totalFare || 'N/A'}` },
         ],
       },
     ];
+    if (!this.businessPhone) {
+      this.logger.error(`WHATSAPP_BUSINESS_PHONE is not set: owner alert for ${booking.bookingNumber} was not sent`);
+      return;
+    }
     await this.sendTemplateMessage(this.businessPhone, this.newBookingTemplate, components);
   }
 
@@ -145,7 +149,7 @@ export class WhatsAppService {
         type: 'body',
         parameters: [
           { type: 'text', text: booking.bookingNumber },
-          { type: 'text', text: this.businessPhone },
+          { type: 'text', text: this.businessPhone || 'our support team' },
         ],
       },
     ];

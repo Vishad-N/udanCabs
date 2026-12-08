@@ -15,6 +15,7 @@ import { Footer } from "@/components/navigation/Footer";
 import { MobileBottomNavigation } from "@/components/navigation/MobileBottomNavigation";
 import { SubtleGrain } from "@/components/decorative/SubtleGrain";
 import { MetaPixel } from "@/components/analytics/MetaPixel";
+import { GoogleTagManager } from "@/components/analytics/GoogleTagManager";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://udancab.com"),
@@ -67,6 +68,7 @@ export default function RootLayout({
       className={`${montserrat.variable} h-full antialiased font-sans transition-colors duration-300`}
     >
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
+        <GoogleTagManager />
         <MetaPixel />
         <script
           type="application/ld+json"

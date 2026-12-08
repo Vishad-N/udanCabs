@@ -4,9 +4,11 @@ import React, { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Search, MapPin, Calendar, Clock, Car, Phone, User, CheckCircle2, Circle, AlertCircle, Loader2, ArrowRight, ShieldCheck, Printer, XCircle } from 'lucide-react';
 import { bookingApi } from '@/lib/api';
+import { useContactSettings } from '@/lib/contact';
 
 function TrackBookingContent() {
   const searchParams = useSearchParams();
+  const { phone: officePhone } = useContactSettings();
   const initialId = searchParams.get('id') || '';
 
   const [query, setQuery] = useState(initialId);
@@ -181,9 +183,11 @@ function TrackBookingContent() {
                        <Phone size={14} /> Call Driver
                      </a>
                    )}
-                   <a href={`tel:919876543210`} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/10 text-primary text-xs font-bold hover:bg-primary/20 transition-colors">
-                     <Phone size={14} /> Call Office
-                   </a>
+                   {officePhone && (
+                     <a href={`tel:+${officePhone}`} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/10 text-primary text-xs font-bold hover:bg-primary/20 transition-colors">
+                       <Phone size={14} /> Call Office
+                     </a>
+                   )}
                 </div>
 
                 {/* Card Body */}

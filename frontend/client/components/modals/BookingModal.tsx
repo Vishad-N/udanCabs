@@ -25,6 +25,7 @@ import {
   Briefcase,
   Sparkles,
 } from 'lucide-react';
+import { trackBookingSubmitted } from '@/lib/analytics';
 import { bookingApi, mapsApi, pricingApi, tourApi } from '@/lib/api';
 import { InteractiveMap } from '@/components/ui/InteractiveMap';
 import { LocationAutocomplete, LocationValue } from '@/components/inputs/LocationAutocomplete';
@@ -352,6 +353,11 @@ export function BookingModal({ isOpen, onClose, initialTab = 'Cab', initialData,
       };
 
       const result = await bookingApi.create(payload);
+      trackBookingSubmitted({
+        transactionId: (result?.data || result)?.bookingNumber,
+        value: fare,
+        bookingType: payload.bookingType,
+      });
       reset();
       onClose();
       onSuccess(result?.data || result);

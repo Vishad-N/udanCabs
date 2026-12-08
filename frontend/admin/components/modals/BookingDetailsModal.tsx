@@ -140,6 +140,12 @@ export function BookingDetailsModal({ isOpen, onClose, booking, onUpdate }: Book
                   <span className="text-zinc-500 text-xs">Category:</span>
                   <span className="font-medium text-white">{booking.vehicleCategory || 'Sedan'}</span>
                 </div>
+                {booking.requestedVehicle && (
+                  <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-0.5">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400 block">Requested Vehicle</span>
+                    <span className="font-semibold text-amber-200 break-words">{booking.requestedVehicle}</span>
+                  </div>
+                )}
                 {booking.passengers && (
                   <div className="flex justify-between items-center">
                     <span className="text-zinc-500 text-xs">Passengers:</span>
