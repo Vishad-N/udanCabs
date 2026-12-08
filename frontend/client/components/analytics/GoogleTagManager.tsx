@@ -1,6 +1,8 @@
 import Script from "next/script";
 
-const GTM_ID = "GTM-PTK25K5R";
+// Every container reads the same dataLayer, so each tag (e.g. a given
+// Analytics or Ads ID) should be set up in only one of them.
+const GTM_IDS = ["GTM-PTK25K5R", "GTM-PL2PSH27"];
 
 export function GoogleTagManager() {
   return (
@@ -10,18 +12,20 @@ export function GoogleTagManager() {
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
-(function(d){var s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=${GTM_ID}';d.head.appendChild(s);})(document);`}
+${JSON.stringify(GTM_IDS)}.forEach(function(id){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+id;document.head.appendChild(s);});`}
       </Script>
       {/* Fallback for visitors with JavaScript turned off */}
-      <noscript>
-        <iframe
-          src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-          height="0"
-          width="0"
-          style={{ display: "none", visibility: "hidden" }}
-          title="Google Tag Manager"
-        />
-      </noscript>
+      {GTM_IDS.map((id) => (
+        <noscript key={id}>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${id}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+            title="Google Tag Manager"
+          />
+        </noscript>
+      ))}
     </>
   );
 }
