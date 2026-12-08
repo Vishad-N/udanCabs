@@ -2,7 +2,7 @@ import Script from "next/script";
 
 // Every container reads the same dataLayer, so each tag (e.g. a given
 // Analytics or Ads ID) should be set up in only one of them.
-const GTM_IDS = ["GTM-PTK25K5R", "GTM-PL2PSH27"];
+const GTM_IDS = ["GTM-PTK25K5R", "GTM-PL2PSH27", "GTM-PTCNPW8D"];
 
 export function GoogleTagManager() {
   return (
